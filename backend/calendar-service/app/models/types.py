@@ -1,0 +1,39 @@
+"""Custom SQLAlchemy types for cross-database compatibility."""
+
+from sqlalchemy.types import TypeDecorator, CHAR
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
+import uuid as uuid_lib
+
+
+class UUID(TypeDecorator):
+    """Platform-independent UUID type.
+    Uses PostgreSQL's UUID type, otherwise uses CHAR(36), storing as string.
+    """
+    impl = CHAR
+    cache_ok = True
+
+    def load_dialect_impl(self, dialect):
+        if dialect.name == 'postgresql':
+            return dialect.type_descriptor(PG_UUID(as_uuid=True))
+        else:
+            return dialect.type_descriptor(CHAR(36))
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return value
+        elif dialect.name == 'postgresql':
+            return str(value) if isinstance(value, uuid_lib.UUID) else value
+        else:
+            if isinstance(value, uuid_lib.UUID):
+                return str(value)
+            else:
+                return value
+
+    def process_result_value(self, value, dialect):
+        if value is None:
+            return value
+        else:
+            if isinstance(value, uuid_lib.UUID):
+                return value
+            else:
+                return uuid_lib.UUID(value)

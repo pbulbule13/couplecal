@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "couplecal-image-service"
+version = "1.0.0"
+description = "Image-to-Calendar Service using Google Gemini Vision"
+authors = ["CoupleCal Team"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.109.2"
+uvicorn = {extras = ["standard"], version = "^0.27.1"}
+python-multipart = "^0.0.9"
+pydantic = "^2.6.1"
+pydantic-settings = "^2.1.0"
+google-generativeai = "^0.3.2"
+pillow = "^10.2.0"
+httpx = "^0.26.0"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+openai = "^2.7.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
